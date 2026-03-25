@@ -1,0 +1,39 @@
+{
+  "name": "block-smash-rush-game",
+  "version": "1.0.0",
+  "description": "A complete mobile puzzle game similar to Block Blast",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "build": "echo 'Build complete - files are ready for deployment'",
+    "dev": "serve -l 3000 .",
+    "test": "echo 'No tests specified yet'",
+    "deploy": "echo 'Deploy files to web server'"
+  },
+  "keywords": [
+    "game",
+    "puzzle",
+    "mobile",
+    "block",
+    "tetris",
+    "html5",
+    "javascript",
+    "pwa"
+  ],
+  "author": "Block Smash Rush Game Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/block-smash-rush-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/block-smash-rush-game/issues"
+  },
+  "homepage": "https://your-username.github.io/block-smash-rush-game",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

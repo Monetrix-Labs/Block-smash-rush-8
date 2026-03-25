@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Block Smash Rush - Mobile Puzzle Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-decor decor-left"></div>
+        <div class="loading-decor decor-right"></div>
+        <div class="loading-decor decor-center"></div>
+        <div class="loading-glow glow-top"></div>
+        <div class="loading-glow glow-bottom"></div>
+        <div class="loading-orbit orbit-one"></div>
+        <div class="loading-orbit orbit-two"></div>
+        <div class="loading-grid-fade"></div>
+        <div class="loading-spark spark-one"></div>
+        <div class="loading-spark spark-two"></div>
+        <div class="loading-spark spark-three"></div>
+        <div class="loading-spark spark-four"></div>
+        <div class="loading-spark spark-five"></div>
+        <div class="loading-spark spark-six"></div>
+        <div class="loading-content">
+            <div class="loading-piece-scene" aria-hidden="true">
+                <div class="loading-piece core-piece">
+                    <span class="loading-piece-tile tile-a"></span>
+                    <span class="loading-piece-tile tile-b"></span>
+                    <span class="loading-piece-tile tile-c"></span>
+                    <span class="loading-piece-tile tile-d"></span>
+                </div>
+            </div>
+            <h1 class="neon-text">Block Smash</h1>
+            <p class="by-text">By Monetrix Labs</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" style="display: none;">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen active">
+            <div class="logo">
+                <h1>Block Smash Rush</h1>
+                <p>Puzzle Game</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn primary" onclick="game.startGame()">Play Game</button>
+                <button class="btn secondary" onclick="game.showModal('pauseMenu')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="margin-right: 8px; vertical-align: middle;">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L13.4,2.81c-0.05-0.24-0.24-0.4-0.48-0.4 h-3.84c-0.24,0-0.43,0.17-0.48,0.4L8.25,5.33c-0.58,0.24-1.12,0.56-1.62,0.94L4.24,5.31c-0.22-0.07-0.47,0-0.59,0.22L1.73,8.85 c-0.11,0.2-0.06,0.47,0.12,0.61l2.03,1.58C3.84,11.34,3.82,11.66,3.82,11.98s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.4,0.48,0.4h3.84c0.24,0,0.43-0.17,0.48-0.4l0.36-2.54c0.58-0.24,1.12-0.56,1.62-0.94l2.39,0.96 c0.22,0.07,0.47,0,0.59-0.22l1.92-3.32c0.11-0.2,0.06-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">High Score</span>
+                    <span class="stat-value" id="highScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Games Played</span>
+                    <span class="stat-value" id="gamesPlayed">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-topbar">
+                <div class="crown-score" aria-label="High score">
+                    <span class="crown-icon">👑</span>
+                    <span class="crown-value" id="highScoreHud">0</span>
+                </div>
+                <button class="settings-btn" onclick="game.togglePause()" aria-label="Open settings">⚙</button>
+            </div>
+
+            <div class="hero-score-wrap">
+                <div class="hero-score" id="currentScore">0</div>
+            </div>
+
+            <div class="combo-banner" id="combo" style="display: none;">
+                Combo x<span id="comboMultiplier">2</span>
+            </div>
+
+            <div class="combo-streak-banner" id="comboStreakBanner" aria-live="polite" aria-hidden="true">
+                <span class="combo-streak-decor decor-ribbon" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-ribbon-shadow" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-star-left" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-star-right" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-burst-left" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-burst-right" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-coin-left" aria-hidden="true"></span>
+                <span class="combo-streak-decor decor-coin-right" aria-hidden="true"></span>
+                <span class="combo-streak-multiplier" id="comboStreakValue">3x</span>
+                <span class="combo-streak-label">COMBO</span>
+            </div>
+
+            <div class="game-container">
+                <div class="game-board">
+                    <div id="gameGrid" class="game-grid"></div>
+                </div>
+                
+                <div class="pieces-container">
+                    <div id="piecesArea" class="pieces-area"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="modal">
+            <div class="modal-content settings-modal">
+                <div class="modal-header">
+                    <h2 id="settingsTitle">Settings</h2>
+                    <button class="modal-close-btn" onclick="game.closeModal('pauseMenu')">&times;</button>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="setting-item" data-type="sound" onclick="game.toggleSound()">
+                        <div class="setting-icon-container">
+                            <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                                <line class="slash-line" x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <span class="setting-label">Sound</span>
+                    </div>
+                    
+                    <div class="setting-item" data-type="music" onclick="game.toggleMusic()">
+                        <div class="setting-icon-container">
+                            <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                                <line class="slash-line" x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <span class="setting-label">BGM</span>
+                    </div>
+                    
+                    <div class="setting-item" data-type="skin" onclick="game.toggleSkin()">
+                        <div class="setting-icon-container">
+                            <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                                <path d="M22,6l-4-4H6L2,6v3h4v13h12V9h4V6z"/>
+                                <line class="slash-line" x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <span class="setting-label">Skin</span>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn green-panel-btn" onclick="game.showMainMenu()">
+                        <div class="btn-inner">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                            </svg>
+                            <span>Home</span>
+                        </div>
+                    </button>
+                    
+                    <button class="btn green-panel-btn" onclick="game.restartGame()">
+                        <div class="btn-inner">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                            </svg>
+                            <span>Replay</span>
+                        </div>
+                    </button>
+                    
+                    <button class="btn secondary graphics-quality-btn" onclick="game.toggleGraphics()">
+                        <span class="graphics-quality-text">✨ Graphics: High</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal game-over-full">
+            <div class="modal-content game-over-panel">
+                <div class="game-over-header">
+                    <span class="crown-hero">👑</span>
+                    <h2 class="game-over-title">Best Score!</h2>
+                </div>
+                
+                <div class="game-over-results">
+                    <p class="score-label">Score</p>
+                    <span class="score-value-giant" id="finalScore">0</span>
+                </div>
+                
+                <div class="new-record-badge" id="newHighScore" style="display: none;">
+                    🎉 NEW HIGH SCORE! 🎉
+                </div>
+
+                <div class="game-over-actions">
+                    <div class="ad-continue-panel">
+                        <p class="continue-prompt">Watch ad to continue?</p>
+                        <button class="btn giant-play-btn" onclick="game.watchAdToContinue()">
+                             Play Again
+                        </button>
+                    </div>
+                    
+                    <div class="secondary-game-over-actions">
+                         <button class="btn home-back-btn" onclick="game.showMainMenu()">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"/>
+                            </svg>
+                            <span>Home</span>
+                         </button>
+                         <button class="btn text-btn" onclick="game.restartGame()">Restart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- New High Score Banner -->
+        <div id="highScoreBanner" class="high-score-banner">
+            <div class="banner-sparkle-container"></div>
+            <div class="banner-ribbon-left"></div>
+            <div class="banner-ribbon-right"></div>
+            <h2 class="high-score-text">NEW HIGHSCORE!!</h2>
+        </div>
+
+        <!-- Banner Ad Container -->
+        <div id="bannerAdContainer" class="banner-ad-container">
+            <div class="ad-banner-placeholder">
+                <span class="ad-label">ADVERTISEMENT</span>
+                <span class="ad-id">Unit ID: ca-app-pub-8072621104959145/2039238571</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
